@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Mini Biblioteca{% endblock %}</title>
+</head>
+<body>
+    <nav>
+        <ul>
+            {% if user.is_authenticated %}
+                <li>{{ user.username }}</li>
+                
+                <li><form method="post" action="{% url 'logout' %}">{% csrf_token %} <button type="submit">Sair</a> </form></li>
+            {% else %}
+                <li><a href="{% url 'login' %}">Entrar</a></li>
+                <li><a href="{% url 'register' %}">Cadastre-se</a></li>
+            {% endif %}
+            <li><a href="{% url 'index' %}">Home</a></li>
+            <li><a href="{% url 'sobre' %}">Sobre</a></li>
+        </ul>
+    </nav>
+    <hr>
+    {% block content %}{% endblock %}
+</body>
+</html>

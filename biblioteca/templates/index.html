@@ -1,12 +1,10 @@
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <title>Mini Biblioteca - Início</title>
-</head>
-<body>
-    <h1>Lista de Livros</h1>
-    
+
+{% extends "base.html" %}
+
+{% block title %}Mini Biblioteca - Início{% endblock %}
+
+{% block content %}
+<h1>Lista de Livros</h1>
     <nav>
         <a href="{% url 'criar_livro' %}">Adicionar Livro</a> | 
         <a href="{% url 'criar_autor' %}">Adicionar Autor</a> | 
@@ -26,3 +24,4 @@
     </ul>
 </body>
 </html>
+{% endblock %}

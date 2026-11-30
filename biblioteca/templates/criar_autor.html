@@ -1,9 +1,5 @@
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <title>Cadastrar Autor</title>
-</head>
+{% extends "base.html" %}
+{% block content %}
 <body>
     <h1>Novo Autor</h1>
     
@@ -17,3 +13,4 @@
     <a href="{% url 'index' %}">Voltar para a Home</a>
 </body>
 </html>
+{% endblock %}

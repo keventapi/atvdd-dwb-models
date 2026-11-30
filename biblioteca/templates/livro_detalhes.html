@@ -1,9 +1,5 @@
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <title>{{ livro.titulo }}</title>
-</head>
+{% extends "base.html" %}
+{% block content %}
 <body>
     <h1>{{ livro.titulo }}</h1>
     
@@ -16,9 +12,11 @@
     <p><strong>Ano de Publicação:</strong> {{ livro.ano }}</p>
 
     <hr>
-    
+    {% if livro.registered_by == request.user %}
     <a href="{% url 'editar_livro' livro.pk %}">Editar Livro</a> | 
     <a href="{% url 'excluir_livro' livro.pk %}">Excluir Livro</a> | 
     <a href="{% url 'index' %}">Voltar para a Home</a>
+    {%endif%}
 </body>
 </html>
+{% endblock %}

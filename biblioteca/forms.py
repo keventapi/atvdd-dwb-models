@@ -24,6 +24,7 @@ class LivroForm(forms.ModelForm):
         model = Livro
 
         fields = "__all__"
+        exclude = ["registered_by", ]
 
     def clean(self):
         super().clean()
